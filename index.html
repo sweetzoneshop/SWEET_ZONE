@@ -6,13 +6,13 @@
   <title>SWEET ZONE</title>
   <style>
     :root {
-      --bg-dark: #070709;
-      --bg-card: rgba(20, 17, 12, 0.78);
-      --gold-1: #fff3b0;
+      --bg-dark: #060608;
+      --bg-card: rgba(18, 15, 10, 0.56);
+      --gold-1: #fff5be;
       --gold-2: #d4af37;
       --gold-3: #8c6213;
-      --text-main: #f9f3e3;
-      --text-muted: #cbb98c;
+      --text-main: #fbf6e8;
+      --text-muted: #d5c396;
       --border-gold: rgba(212, 175, 55, 0.45);
     }
 
@@ -26,9 +26,9 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.18), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(255, 243, 176, 0.12), transparent 40%),
-        linear-gradient(160deg, #050507 0%, #110e09 55%, #070709 100%);
+        radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(255, 243, 176, 0.1), transparent 40%),
+        linear-gradient(160deg, #050507 0%, #120e08 55%, #060608 100%);
       color: var(--text-main);
       overflow-x: hidden;
     }
@@ -42,14 +42,30 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      background: radial-gradient(circle at center, #1d160b 0%, #050507 75%);
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.22) 0%, rgba(9, 7, 4, 0.96) 55%, #040405 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
 
     #splash-screen.hide {
       opacity: 0;
       visibility: hidden;
+    }
+
+    .splash-crest {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      border: 1.5px solid rgba(255, 245, 190, 0.65);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(15, 12, 7, 0.9));
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.35), inset 0 0 18px rgba(255, 245, 190, 0.2);
+      margin-bottom: 4px;
     }
 
     .gold-shimmer {
@@ -66,21 +82,31 @@
     }
 
     .splash-title {
-      font-size: clamp(2.4rem, 9vw, 4rem);
+      font-size: clamp(2.5rem, 9vw, 4.2rem);
       font-weight: 900;
       letter-spacing: 3px;
     }
 
-    .splash-sub {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .splash-tagline {
+      font-size: clamp(1.15rem, 4.5vw, 1.55rem);
+      font-weight: 800;
+      color: var(--gold-1);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
     }
 
-    /* 200 Foreground Falling Emojis */
+    .splash-line {
+      width: 120px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--gold-1), var(--gold-2), transparent);
+      margin-top: 4px;
+    }
+
+    /* Background Falling Emojis */
     #emoji-rain {
       position: fixed;
       inset: 0;
-      z-index: 9999;
+      z-index: 1;
       pointer-events: none;
       overflow: hidden;
     }
@@ -89,7 +115,7 @@
       position: absolute;
       top: -40px;
       user-select: none;
-      filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.35));
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
       animation: fall linear infinite;
     }
 
@@ -98,8 +124,8 @@
         transform: translateY(-40px) rotate(0deg);
         opacity: 0;
       }
-      10% { opacity: 0.95; }
-      90% { opacity: 0.95; }
+      12% { opacity: 0.72; }
+      88% { opacity: 0.72; }
       100% {
         transform: translateY(108vh) rotate(360deg);
         opacity: 0;
@@ -108,7 +134,7 @@
 
     .app {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       max-width: 920px;
       margin: 0 auto;
       padding: 20px 16px 110px;
@@ -116,49 +142,35 @@
 
     header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 18px;
+      padding: 14px 18px;
       border-radius: 20px;
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 243, 176, 0.25);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 176, 0.25);
       margin-bottom: 16px;
     }
 
     .brand {
-      font-size: 1.5rem;
+      font-size: clamp(1.3rem, 5vw, 1.7rem);
       font-weight: 900;
       letter-spacing: 1.5px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
+      white-space: nowrap;
     }
 
     .btn-gold {
-      border: 1px solid rgba(255, 243, 176, 0.5);
+      border: 1px solid rgba(255, 243, 176, 0.55);
       border-radius: 999px;
-      padding: 9px 16px;
-      font-weight: 700;
+      padding: 9px 18px;
+      font-weight: 800;
       color: #140f05;
       background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
-    }
-
-    .btn-dark {
-      border: 1px solid var(--border-gold);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-weight: 700;
-      color: var(--gold-1);
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
+      white-space: nowrap;
     }
 
     .search-box {
@@ -171,7 +183,7 @@
       font-size: 0.98rem;
       outline: none;
       margin-bottom: 14px;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(9px);
     }
 
     .filters {
@@ -185,10 +197,11 @@
       padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid var(--border-gold);
-      background: rgba(18, 15, 10, 0.75);
+      background: rgba(16, 13, 8, 0.65);
       color: var(--text-muted);
       font-weight: 700;
       cursor: pointer;
+      backdrop-filter: blur(8px);
     }
 
     .filter-btn.active {
@@ -219,8 +232,8 @@
       border-radius: 22px;
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 243, 176, 0.2);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 176, 0.2);
     }
 
     .badge {
@@ -248,7 +261,7 @@
       border-radius: 22px;
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(10px);
       margin-bottom: 18px;
     }
 
@@ -262,7 +275,7 @@
       width: 100%;
       border-radius: 14px;
       border: 1px solid var(--border-gold);
-      background: rgba(8, 7, 5, 0.85);
+      background: rgba(8, 7, 5, 0.78);
       color: var(--text-main);
       padding: 12px 14px;
       font-size: 0.95rem;
@@ -299,7 +312,7 @@
       bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 9998;
+      z-index: 20;
       width: min(92%, 520px);
     }
 
@@ -319,8 +332,10 @@
 </head>
 <body>
   <div id="splash-screen">
+    <div class="splash-crest">👑</div>
     <div class="splash-title gold-shimmer">SWEET ZONE</div>
-    <div class="splash-sub">Luxury Black &amp; Gold Edition</div>
+    <div class="splash-tagline">طعم لا يقاوم</div>
+    <div class="splash-line"></div>
   </div>
 
   <div id="emoji-rain" aria-hidden="true"></div>
@@ -328,10 +343,7 @@
   <main class="app">
     <header>
       <div class="brand gold-shimmer">SWEET ZONE</div>
-      <div class="header-actions">
-        <button class="btn-gold" id="shareBtn" type="button">مشاركة</button>
-        <button class="btn-dark" id="replaySplashBtn" type="button">الشاشة الافتتاحية</button>
-      </div>
+      <button class="btn-gold" id="shareBtn" type="button">مشاركة</button>
     </header>
 
     <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن Offers, Cake, Cupcake, Cookies..." />
@@ -429,19 +441,12 @@
         el.className = "falling-emoji";
         el.textContent = glyphs[i % glyphs.length];
         el.style.left = `${Math.random() * 100}%`;
-        el.style.fontSize = `${11 + Math.random() * 10}px`;
-        el.style.animationDuration = `${4.5 + Math.random() * 6.5}s`;
-        el.style.animationDelay = `${-Math.random() * 8}s`;
+        el.style.fontSize = `${12 + Math.random() * 11}px`;
+        el.style.animationDuration = `${5 + Math.random() * 7}s`;
+        el.style.animationDelay = `${-Math.random() * 9}s`;
         frag.appendChild(el);
       }
       container.appendChild(frag);
-    }
-
-    function showSplash(duration = 1600) {
-      const splash = document.getElementById("splash-screen");
-      splash.classList.remove("hide");
-      clearTimeout(window.__splashTimer);
-      window.__splashTimer = setTimeout(() => splash.classList.add("hide"), duration);
     }
 
     document.getElementById("filters").addEventListener("click", (e) => {
@@ -503,11 +508,11 @@
       }
     });
 
-    document.getElementById("replaySplashBtn").addEventListener("click", () => showSplash(1500));
-
     renderProducts();
     spawnEmojiRain(200);
-    showSplash(1600);
+    setTimeout(() => {
+      document.getElementById("splash-screen").classList.add("hide");
+    }, 2200);
   </script>
 </body>
 </html>
