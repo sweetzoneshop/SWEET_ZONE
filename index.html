@@ -1,484 +1,513 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SWEET ZONE</title>
   <style>
-    * { box-sizing: border-box; }
     :root {
-      --bg-grad: linear-gradient(155deg, #ffe9f0 0%, #f5d0de 52%, #ffe3ec 100%);
-      --glass: linear-gradient(145deg, rgba(255, 240, 246, 0.86), rgba(255, 206, 224, 0.68));
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --pink-glow: 0 14px 30px rgba(214, 56, 108, 0.18), 0 4px 10px rgba(107, 20, 36, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --text: #2a1820;
-      --muted: #785564;
-      --accent: #6b1424;
-      --pink-strong: #d6386c;
-      --gold: #c49214;
-      --pill-active: #5a1220;
+      --bg-dark: #070709;
+      --bg-card: rgba(20, 17, 12, 0.78);
+      --gold-1: #fff3b0;
+      --gold-2: #d4af37;
+      --gold-3: #8c6213;
+      --text-main: #f9f3e3;
+      --text-muted: #cbb98c;
+      --border-gold: rgba(212, 175, 55, 0.45);
     }
-    body.dark {
-      --bg-grad: linear-gradient(155deg, #1b0f15 0%, #2e1522 55%, #170d12 100%);
-      --glass: linear-gradient(145deg, rgba(78, 34, 54, 0.68), rgba(45, 20, 33, 0.78));
-      --glass-border: rgba(255, 166, 201, 0.28);
-      --pink-glow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 143, 185, 0.14);
-      --text: #fff0f6;
-      --muted: #dfb8c8;
-      --accent: #ff85b3;
-      --pink-strong: #ff5c93;
-      --gold: #ffd54f;
-      --pill-active: #9e223a;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      padding: 16px 14px 98px;
-      background: var(--bg-grad);
-      color: var(--text);
       min-height: 100vh;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-    .container {
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    /* الشريط العلوي: ليلي + مشاركة الموقع */
-    .top-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .mode-btns {
-      display: flex;
-      gap: 8px;
-    }
-    .mode-btn {
-      border: 1px solid rgba(255, 213, 79, 0.45);
-      background: linear-gradient(180deg, #75182b 0%, var(--pill-active) 100%);
-      color: #ffd54f;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding: 9px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(90, 18, 32, 0.25);
-    }
-    .mode-btn.share-top {
-      background: linear-gradient(180deg, #ff5c93 0%, #c92a63 100%);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.55);
-      box-shadow: 0 6px 16px rgba(214, 56, 108, 0.28);
-    }
-    .brand-title {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      line-height: 1.1;
-      color: var(--accent);
-      text-align: left;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(255, 243, 176, 0.12), transparent 40%),
+        linear-gradient(160deg, #050507 0%, #110e09 55%, #070709 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
     }
 
-    /* كروت زجاجية بامبي بارزة */
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid var(--glass-border);
-      border-radius: 24px;
-      box-shadow: var(--pink-glow);
-    }
-
-    /* البحث */
-    .search-box {
-      padding: 4px 16px;
-      margin-bottom: 12px;
-    }
-    .search-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 1rem;
-      padding: 11px 4px;
-      outline: none;
-    }
-    .search-input::placeholder { color: var(--muted); }
-
-    /* تبويبات الأقسام */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      flex: 0 0 auto;
-      border: 1.5px solid var(--glass-border);
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      color: var(--text);
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 9px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(214, 56, 108, 0.1);
-    }
-    .tab-btn.active {
-      background: linear-gradient(180deg, #7a182c 0%, var(--pill-active) 100%);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    /* شبكة المنتجات */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      margin-bottom: 22px;
-    }
-    .product-card {
-      padding: 20px 13px 16px;
-      text-align: center;
+    /* Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 11px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .product-card:hover {
-      transform: translateY(-4px);
-    }
-    .badge-hot {
-      background: linear-gradient(135deg, #d69e18 0%, #9c6e06 100%);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(156, 110, 6, 0.25);
-    }
-    .product-emoji {
-      font-size: 3.3rem;
-      line-height: 1.1;
-      filter: drop-shadow(0 6px 10px rgba(214, 56, 108, 0.18));
-    }
-    .product-name {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-    .btn-gold {
-      width: 100%;
-      border: 1px solid rgba(255, 240, 180, 0.55);
-      background: linear-gradient(180deg, #c69616 0%, #8c6607 100%);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 0.98rem;
-      padding: 11px 10px;
-      border-radius: 15px;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(140, 102, 7, 0.28);
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, #1d160b 0%, #050507 75%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
-    /* طلب بمواصفات خاصة (نص حر بدون تاريخ أو اختيارات أو أسعار) */
-    .custom-box {
-      padding: 22px 16px;
+    #splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(115deg, var(--gold-3) 0%, var(--gold-1) 35%, var(--gold-2) 55%, var(--gold-1) 75%, var(--gold-3) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 3.2s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 220% center; }
+    }
+
+    .splash-title {
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .splash-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 200 Foreground Falling Emojis */
+    #emoji-rain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .falling-emoji {
+      position: absolute;
+      top: -40px;
+      user-select: none;
+      filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.35));
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.95; }
+      90% { opacity: 0.95; }
+      100% {
+        transform: translateY(108vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 110px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 243, 176, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-gold {
+      border: 1px solid rgba(255, 243, 176, 0.5);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 700;
+      color: #140f05;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-dark {
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 700;
+      color: var(--gold-1);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      outline: none;
+      margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 18px;
     }
-    .custom-box h3 {
-      margin: 0 0 13px;
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(18, 15, 10, 0.75);
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      color: #140f05;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      border-color: var(--gold-1);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      gap: 12px;
+      padding: 22px 16px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 243, 176, 0.2);
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #140f05;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+    }
+
+    .card-emoji {
+      font-size: 3rem;
+      filter: drop-shadow(0 6px 14px rgba(212, 175, 55, 0.35));
+    }
+
+    .card-title {
       font-size: 1.25rem;
-      color: var(--accent);
-      font-weight: 900;
+      font-weight: 800;
+      color: var(--gold-1);
     }
-    .custom-textarea {
+
+    .panel {
+      padding: 20px 18px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .panel h3 {
+      color: var(--gold-1);
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    textarea, input[type="text"] {
       width: 100%;
-      border: 1.5px solid rgba(214, 56, 108, 0.22);
-      background: rgba(255, 255, 255, 0.72);
-      color: #24141b;
-      font-family: inherit;
-      font-size: 1rem;
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold);
+      background: rgba(8, 7, 5, 0.85);
+      color: var(--text-main);
+      padding: 12px 14px;
+      font-size: 0.95rem;
       outline: none;
-      min-height: 122px;
-      resize: vertical;
+      margin-bottom: 12px;
     }
-    body.dark .custom-textarea {
-      background: rgba(28, 12, 20, 0.72);
-      color: #fff;
-      border-color: rgba(255, 143, 185, 0.28);
-    }
+
     .btn-wa {
       width: 100%;
-      border: none;
-      background: linear-gradient(180deg, #2be070 0%, #1fb859 100%);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 1.06rem;
       padding: 13px 16px;
-      border-radius: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #09130c;
+      background: linear-gradient(135deg, #4ade80, #16a34a);
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
     }
 
-    /* بوكس التقييم */
-    .review-box {
-      padding: 22px 16px;
-      text-align: center;
-    }
-    .review-box h3 {
-      margin: 0 0 12px;
-      color: var(--gold);
-      font-size: 1.25rem;
-      font-weight: 900;
-    }
     .stars {
       display: flex;
-      justify-content: center;
       gap: 8px;
-      margin-bottom: 14px;
-    }
-    .star-btn {
-      background: none;
-      border: none;
-      font-size: 2.1rem;
-      color: #d4c6cd;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
       cursor: pointer;
-      padding: 0 2px;
     }
-    .star-btn.active { color: #ffc107; }
-    .review-input {
-      width: 100%;
-      border: none;
-      background: rgba(122, 108, 115, 0.78);
-      color: #fff;
-      font-family: inherit;
-      font-size: 1rem;
-      text-align: center;
-      border-radius: 15px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
-      outline: none;
-    }
-    .review-input::placeholder { color: #f6eff3; }
 
-    /* سلة عائمة */
-    .cart-fab {
+    .star { color: #524b3a; }
+    .star.active { color: var(--gold-1); }
+
+    .cart-bar {
       position: fixed;
-      left: 16px;
       bottom: 16px;
-      z-index: 900;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      background: linear-gradient(180deg, #2be070 0%, #1fb859 100%);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 1rem;
-      padding: 13px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9998;
+      width: min(92%, 520px);
     }
 
-    /* إشعار صغير */
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: #2a141d;
-      color: #ffd54f;
-      padding: 10px 18px;
+    .cart-bar button {
+      width: 100%;
+      padding: 14px 18px;
       border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      z-index: 2000;
-      transition: transform 0.25s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
+      border: 1px solid rgba(255, 243, 176, 0.65);
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      color: #140f05;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.45);
     }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast">تم نسخ رابط الموقع ✓</div>
-
-  <div class="container">
-    <!-- الشريط العلوي: ليلي + مشاركة الموقع -->
-    <div class="top-controls">
-      <div class="mode-btns">
-        <button type="button" class="mode-btn" onclick="toggleDark()">🌙 ليلي</button>
-        <button type="button" class="mode-btn share-top" onclick="shareSite()">📤 مشاركة</button>
-      </div>
-      <h1 class="brand-title">SWEET<br>ZONE</h1>
-    </div>
-
-    <!-- البحث -->
-    <div class="glass-card search-box">
-      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن كيك، كب كيك، كوكيز، عروض..." oninput="renderProducts()">
-    </div>
-
-    <!-- الأقسام -->
-    <div class="tabs" id="tabs">
-      <button type="button" class="tab-btn active" data-cat="all" onclick="setCategory('all', this)">الكل</button>
-      <button type="button" class="tab-btn" data-cat="offers" onclick="setCategory('offers', this)">العروض</button>
-      <button type="button" class="tab-btn" data-cat="cakes" onclick="setCategory('cakes', this)">كعكات</button>
-      <button type="button" class="tab-btn" data-cat="cupcakes" onclick="setCategory('cupcakes', this)">كب كيك</button>
-      <button type="button" class="tab-btn" data-cat="cookies" onclick="setCategory('cookies', this)">كوكيز</button>
-    </div>
-
-    <!-- المنتجات (بدون أسعار وبدون أزرار مشاركة) -->
-    <section class="products-grid" id="products-grid"></section>
-
-    <!-- طلب بمواصفات خاصة (نص حر بدون وقت أو اختيارات أو أسعار) -->
-    <section class="glass-card custom-box">
-      <h3>🎨 طلب بمواصفات خاصة</h3>
-      <textarea id="free-specs" class="custom-textarea" placeholder="اكتب هنا كل المواصفات اللي عايزها بطريقتك (النوع، الحجم، النكهة، الكتابة، أي تفاصيل)..."></textarea>
-      <button type="button" class="btn-wa" onclick="sendFreeCustomOrder()">إرسال الطلب عبر واتساب ✓</button>
-    </section>
-
-    <!-- التقييم -->
-    <section class="glass-card review-box">
-      <h3>⭐ رأيك يهمنا! شاركنا تقييمك</h3>
-      <div class="stars" id="stars">
-        <button type="button" class="star-btn active" data-val="1">★</button>
-        <button type="button" class="star-btn active" data-val="2">★</button>
-        <button type="button" class="star-btn active" data-val="3">★</button>
-        <button type="button" class="star-btn active" data-val="4">★</button>
-        <button type="button" class="star-btn" data-val="5">★</button>
-      </div>
-      <input type="text" id="review-note" class="review-input" placeholder="اكتب تعليقك أو رأيك هنا...">
-      <button type="button" class="btn-wa" onclick="sendReview()">إرسال التقييم عبر واتساب ✓</button>
-    </section>
+  <div id="splash-screen">
+    <div class="splash-title gold-shimmer">SWEET ZONE</div>
+    <div class="splash-sub">Luxury Black &amp; Gold Edition</div>
   </div>
 
-  <button type="button" class="cart-fab" id="cart-fab" onclick="sendCart()">🛒 السلة (0)</button>
+  <div id="emoji-rain" aria-hidden="true"></div>
+
+  <main class="app">
+    <header>
+      <div class="brand gold-shimmer">SWEET ZONE</div>
+      <div class="header-actions">
+        <button class="btn-gold" id="shareBtn" type="button">مشاركة</button>
+        <button class="btn-dark" id="replaySplashBtn" type="button">الشاشة الافتتاحية</button>
+      </div>
+    </header>
+
+    <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن Offers, Cake, Cupcake, Cookies..." />
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all" type="button">All</button>
+      <button class="filter-btn" data-cat="Offers" type="button">Offers</button>
+      <button class="filter-btn" data-cat="Cake" type="button">Cake</button>
+      <button class="filter-btn" data-cat="Cupcake" type="button">Cupcake</button>
+      <button class="filter-btn" data-cat="Cookies" type="button">Cookies</button>
+    </div>
+
+    <section class="grid" id="productsGrid"></section>
+
+    <section class="panel">
+      <h3>🎨 طلب بمواصفات خاصة</h3>
+      <textarea id="customOrderText" rows="3" placeholder="اكتب هنا كل المواصفات اللي عايزها بطريقتك (النوع، الحجم، النكهة، الكتابة، أي تفاصيل)..."></textarea>
+      <button class="btn-wa" id="sendCustomOrderBtn" type="button">إرسال الطلب عبر واتساب ✓</button>
+    </section>
+
+    <section class="panel">
+      <h3>⭐ رأيك يهمنا! شاركنا تقييمك</h3>
+      <div class="stars" id="starsBox">
+        <span class="star" data-v="1">★</span>
+        <span class="star" data-v="2">★</span>
+        <span class="star" data-v="3">★</span>
+        <span class="star" data-v="4">★</span>
+        <span class="star" data-v="5">★</span>
+      </div>
+      <input id="reviewComment" type="text" placeholder="اكتب تعليقك أو رأيك هنا..." />
+      <button class="btn-wa" id="sendReviewBtn" type="button">إرسال التقييم عبر واتساب ✓</button>
+    </section>
+  </main>
+
+  <div class="cart-bar">
+    <button id="cartOrderBtn" type="button">السلة (0) — إرسال الطلب واتساب</button>
+  </div>
 
   <script>
-    const WA = '201223138796';
-    const PRODUCTS = [
-      { id: 1, name: 'كعكة احتفال', cat: 'cakes', emoji: '🎂', hot: true },
-      { id: 2, name: 'بوكس العروض', cat: 'offers', emoji: '🎁', hot: true },
-      { id: 3, name: 'كوكيز شوكولاتة', cat: 'cookies', emoji: '🍪', hot: true },
-      { id: 4, name: 'كب كيك فانيليا', cat: 'cupcakes', emoji: '🧁', hot: false }
+    const WHATSAPP_NUMBER = "201223138796";
+
+    const products = [
+      { id: "offers", name: "Offers", category: "Offers", emoji: "🎁", badge: "الأكثر طلباً ★" },
+      { id: "cake", name: "Cake", category: "Cake", emoji: "🎂", badge: "الأكثر طلباً ★" },
+      { id: "cupcake", name: "Cupcake", category: "Cupcake", emoji: "🧁", badge: "" },
+      { id: "cookies", name: "Cookies", category: "Cookies", emoji: "🍪", badge: "الأكثر طلباً ★" }
     ];
 
-    let activeCat = 'all';
-    let cart = [];
-    let rating = 4;
+    const cart = {};
+    let currentFilter = "all";
+    let rating = 0;
 
-    function showToast(text) {
-      const t = document.getElementById('toast');
-      t.textContent = text;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
-    }
-
-    function toggleDark() {
-      document.body.classList.toggle('dark');
-    }
-
-    async function shareSite() {
-      const url = location.href;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'SWEET ZONE', text: 'جرّب حلويات SWEET ZONE', url });
-          return;
-        } catch (_) {}
-      }
-      if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(url);
-          showToast('تم نسخ رابط الموقع ✓');
-          return;
-        } catch (_) {}
-      }
-      showToast(url);
-    }
-
-    function setCategory(cat, el) {
-      activeCat = cat;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      renderProducts();
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     function renderProducts() {
-      const q = document.getElementById('search-input').value.trim().toLowerCase();
-      const grid = document.getElementById('products-grid');
-      const filtered = PRODUCTS.filter(p =>
-        (activeCat === 'all' || p.cat === activeCat) &&
-        (!q || p.name.toLowerCase().includes(q))
-      );
-      grid.innerHTML = filtered.map(p => `
-        <article class="glass-card product-card">
-          ${p.hot ? '<span class="badge-hot">الأكثر طلباً ★</span>' : ''}
-          <div class="product-emoji">${p.emoji}</div>
-          <h4 class="product-name">${p.name}</h4>
-          <button type="button" class="btn-gold" onclick="addToCart('${p.name}')">أضف للسلة 🛒</button>
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const filtered = products.filter((p) => {
+        const matchCat = currentFilter === "all" || p.category === currentFilter;
+        const matchQuery = !q || p.name.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map((p) => `
+        <article class="card">
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+          <div class="card-emoji">${p.emoji}</div>
+          <div class="card-title">${p.name}</div>
+          <button class="btn-gold" type="button" onclick="addToCart('${p.id}')">أضف للسلة 🛒</button>
         </article>
-      `).join('');
+      `).join("");
     }
 
-    function addToCart(name) {
-      cart.push(name);
-      document.getElementById('cart-fab').textContent = `🛒 السلة (${cart.length})`;
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartButton();
     }
 
-    function sendCart() {
-      if (!cart.length) {
-        alert('السلة فاضية الأول');
+    function updateCartButton() {
+      const total = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById("cartOrderBtn").textContent = `السلة (${total}) — إرسال الطلب واتساب`;
+    }
+
+    function spawnEmojiRain(count = 200) {
+      const container = document.getElementById("emoji-rain");
+      container.innerHTML = "";
+      const glyphs = ["✨", "💛", "🧁", "🍪", "🎂", "🎁", "🍫", "⭐"];
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "falling-emoji";
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${11 + Math.random() * 10}px`;
+        el.style.animationDuration = `${4.5 + Math.random() * 6.5}s`;
+        el.style.animationDelay = `${-Math.random() * 8}s`;
+        frag.appendChild(el);
+      }
+      container.appendChild(frag);
+    }
+
+    function showSplash(duration = 1600) {
+      const splash = document.getElementById("splash-screen");
+      splash.classList.remove("hide");
+      clearTimeout(window.__splashTimer);
+      window.__splashTimer = setTimeout(() => splash.classList.add("hide"), duration);
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.cat;
+      renderProducts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    document.getElementById("sendCustomOrderBtn").addEventListener("click", () => {
+      const text = document.getElementById("customOrderText").value.trim();
+      if (!text) {
+        alert("اكتب مواصفات الطلب الأول.");
         return;
       }
-      const msg = `مرحباً SWEET ZONE\nالطلب:\n- ${cart.join('\n- ')}`;
-      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
+      openWhatsApp(`مرحباً SWEET ZONE، طلب بمواصفات خاصة:\n${text}`);
+    });
 
-    function sendFreeCustomOrder() {
-      const specs = document.getElementById('free-specs').value.trim();
-      if (!specs) {
-        alert('اكتب المواصفات اللي عايزها الأول');
-        return;
-      }
-      const msg = `مرحباً SWEET ZONE\nطلب بمواصفات خاصة:\n${specs}`;
-      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
-
-    document.querySelectorAll('.star-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        rating = Number(btn.dataset.val);
-        document.querySelectorAll('.star-btn').forEach(b => {
-          b.classList.toggle('active', Number(b.dataset.val) <= rating);
-        });
+    document.getElementById("starsBox").addEventListener("click", (e) => {
+      const star = e.target.closest(".star");
+      if (!star) return;
+      rating = Number(star.dataset.v);
+      document.querySelectorAll(".star").forEach((s) => {
+        s.classList.toggle("active", Number(s.dataset.v) <= rating);
       });
     });
 
-    function sendReview() {
-      const note = document.getElementById('review-note').value.trim();
-      const msg = `تقييم SWEET ZONE (${rating}/5 ${'★'.repeat(rating)})${note ? '\nالتعليق: ' + note : ''}`;
-      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
+    document.getElementById("sendReviewBtn").addEventListener("click", () => {
+      const comment = document.getElementById("reviewComment").value.trim();
+      openWhatsApp(`تقييم SWEET ZONE: ${rating || 5}/5 ★\n${comment || "بدون تعليق"}`);
+    });
+
+    document.getElementById("cartOrderBtn").addEventListener("click", () => {
+      const items = Object.entries(cart)
+        .filter(([, qty]) => qty > 0)
+        .map(([id, qty]) => {
+          const p = products.find((x) => x.id === id);
+          return `- ${p.name} × ${qty}`;
+        });
+
+      if (!items.length) {
+        alert("السلة فاضية، أضف صنفاً أولاً.");
+        return;
+      }
+      openWhatsApp(`مرحباً SWEET ZONE، أريد طلب:\n${items.join("\n")}`);
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareUrl = "https://sweetzoneshop.github.io/SWEET_ZONE/";
+      if (navigator.share) {
+        await navigator.share({ title: "SWEET ZONE", url: shareUrl });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+        alert("تم نسخ رابط المتجر.");
+      }
+    });
+
+    document.getElementById("replaySplashBtn").addEventListener("click", () => showSplash(1500));
 
     renderProducts();
+    spawnEmojiRain(200);
+    showSplash(1600);
   </script>
 </body>
 </html>
