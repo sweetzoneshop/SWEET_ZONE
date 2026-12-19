@@ -9,7 +9,7 @@
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
-      padding: 18px 14px 40px;
+      padding: 18px 14px 48px;
       background: linear-gradient(180deg, #ead7dc 0%, #dfc7ce 100%);
       color: #2b2225;
       min-height: 100vh;
@@ -17,7 +17,7 @@
       position: relative;
     }
 
-    /* الإيموجيات المتناثرة المتحركة في الخلفية */
+    /* 250 إيموجي متحرك في الخلفية */
     .floating-bg {
       position: fixed;
       inset: 0;
@@ -27,20 +27,20 @@
     }
     .float-item {
       position: absolute;
-      font-size: 1.9rem;
-      opacity: 0.34;
+      opacity: 0.24;
       animation: floatDrift linear infinite;
       user-select: none;
+      will-change: transform;
     }
     @keyframes floatDrift {
       0% {
-        transform: translateY(105vh) rotate(0deg);
+        transform: translate3d(0, 108vh, 0) rotate(0deg);
       }
       50% {
-        transform: translateY(45vh) rotate(14deg);
+        transform: translate3d(12px, 48vh, 0) rotate(14deg);
       }
       100% {
-        transform: translateY(-15vh) rotate(-10deg);
+        transform: translate3d(-10px, -18vh, 0) rotate(-12deg);
       }
     }
 
@@ -100,15 +100,27 @@
       width: 100%;
       border-top: 2px dashed #d4a017;
       border-bottom: 2px dashed #d4a017;
-      padding: 22px 10px;
+      padding: 22px 12px;
     }
     .splash-title {
-      margin: 0;
+      margin: 0 0 10px;
       font-size: 2.5rem;
       font-weight: 900;
       letter-spacing: 3px;
       color: #b58308;
       text-shadow: 0 2px 10px rgba(212, 160, 23, 0.25);
+    }
+    .splash-tagline {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #7c5800;
+    }
+    .splash-sub {
+      margin: 0;
+      font-size: 1rem;
+      color: #6b5a2b;
+      line-height: 1.6;
     }
 
     .container {
@@ -160,10 +172,10 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     .card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 24px;
       padding: 20px 12px 18px;
       text-align: center;
@@ -192,15 +204,6 @@
       font-size: 1.35rem;
       color: #241b1e;
     }
-    .countdown {
-      background: #ff2e55;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      direction: ltr;
-    }
     .btn-browse,
     .btn-order {
       width: 100%;
@@ -214,6 +217,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      cursor: pointer;
     }
     .btn-browse {
       background: linear-gradient(180deg, #7c5800 0%, #4b3400 100%);
@@ -226,9 +230,30 @@
       border: 2px solid #3d2c32;
     }
 
+    /* زرار طلب بمواصفات خاصة تحت الكل */
+    .custom-order-bar {
+      margin-bottom: 24px;
+    }
+    .btn-custom-order {
+      width: 100%;
+      border: 2px solid #f2c94c;
+      background: linear-gradient(135deg, #6b1424 0%, #a3213a 100%);
+      color: #ffd54f;
+      font-size: 1.12rem;
+      font-weight: 900;
+      padding: 15px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(107, 20, 36, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .btn-custom-order:active {
+      transform: scale(0.98);
+    }
+
     /* بوكس التقييم */
     .review-box {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 24px;
       padding: 22px 16px;
       text-align: center;
@@ -286,11 +311,87 @@
       cursor: pointer;
       box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35);
     }
+
+    /* نافذة الطلب بمواصفات خاصة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 14, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 10000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      text-align: right;
+    }
+    .modal-card h3 {
+      margin: 0 0 14px;
+      color: #6b1424;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+    .modal-field {
+      margin-bottom: 12px;
+    }
+    .modal-field label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #3a2b30;
+    }
+    .modal-field select,
+    .modal-field textarea {
+      width: 100%;
+      border: 1.5px solid #e2cdd3;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .modal-submit {
+      flex: 1;
+      border: none;
+      background: #25d366;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .modal-cancel {
+      border: none;
+      background: #ece5e8;
+      color: #333;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-  <!-- الخلفية المتناثرة المتحركة -->
+  <!-- 250 إيموجي متحرك في الخلفية -->
   <div class="floating-bg" id="floating-bg" aria-hidden="true"></div>
 
   <!-- الشاشة الافتتاحية الذهبية -->
@@ -298,6 +399,8 @@
     <div class="splash-frame">
       <div class="splash-title-box">
         <h1 class="splash-title">SWEET ZONE</h1>
+        <p class="splash-tagline">طعم لا يُقاوم</p>
+        <p class="splash-sub">أهلاً بكم في متجرنا! اختار اللي نفسك فيه بكل حب</p>
       </div>
     </div>
   </div>
@@ -316,29 +419,37 @@
         <div class="card-emoji">🎂</div>
         <h3>كعكات</h3>
         <a href="cakes.html" class="btn-browse">تصفح 👈</a>
+        <button type="button" class="btn-order" onclick="openCustomOrder('كعكات')">طلب 🛒</button>
       </div>
 
       <div class="card offers-card">
         <div class="card-emoji">🎁</div>
         <h3>العروض</h3>
-        <div class="countdown" id="offer-timer">ينتهي: 02:09:37</div>
         <a href="offers.html" class="btn-browse">تصفح 👈</a>
+        <button type="button" class="btn-order" onclick="openCustomOrder('العروض')">طلب 🛒</button>
       </div>
 
       <div class="card">
         <div class="card-emoji">🍪</div>
         <h3>كوكيز</h3>
         <a href="cookies.html" class="btn-browse">تصفح 👈</a>
-        <a href="https://wa.me/201223138796?text=مرحباً%20SWEET%20ZONE%20أريد%20طلب%20كوكيز" target="_blank" rel="noopener" class="btn-order">طلب 🛒</a>
+        <button type="button" class="btn-order" onclick="openCustomOrder('كوكيز')">طلب 🛒</button>
       </div>
 
       <div class="card">
         <div class="card-emoji">🧁</div>
         <h3>كب كيك</h3>
         <a href="cupcakes.html" class="btn-browse">تصفح 👈</a>
-        <a href="https://wa.me/201223138796?text=مرحباً%20SWEET%20ZONE%20أريد%20طلب%20كب%20كيك" target="_blank" rel="noopener" class="btn-order">طلب 🛒</a>
+        <button type="button" class="btn-order" onclick="openCustomOrder('كب كيك')">طلب 🛒</button>
       </div>
     </section>
+
+    <!-- زرار طلب بمواصفات خاصة تحت الكل -->
+    <div class="custom-order-bar">
+      <button type="button" class="btn-custom-order" onclick="openCustomOrder('طلب مخصص')">
+        طلب بمواصفات خاصة 🛒
+      </button>
+    </div>
 
     <!-- بوكس التقييم -->
     <section class="review-box">
@@ -355,38 +466,78 @@
     </section>
   </div>
 
+  <!-- نافذة الطلب بمواصفات خاصة -->
+  <div class="modal-backdrop" id="custom-order-modal" onclick="closeCustomOrder(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3>طلب بمواصفات خاصة — SWEET ZONE</h3>
+      <div class="modal-field">
+        <label for="order-category">القسم</label>
+        <select id="order-category">
+          <option value="كعكات">كعكات</option>
+          <option value="العروض">العروض</option>
+          <option value="كوكيز">كوكيز</option>
+          <option value="كب كيك">كب كيك</option>
+          <option value="طلب مخصص">طلب مخصص</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label for="order-specs">المواصفات المطلوبة (النكهة، الحجم، الكتابة، الملاحظات)</label>
+        <textarea id="order-specs" rows="4" placeholder="مثال: شوكولاتة دارك، حجم وسط، مكتوب عليها اسم..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-submit" onclick="sendCustomOrder()">إرسال الطلب واتساب ✓</button>
+        <button type="button" class="modal-cancel" onclick="closeCustomOrder()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const WHATSAPP_NUMBER = '201223138796';
+
     // إخفاء الشاشة الافتتاحية
     function hideSplash() {
       document.getElementById('splash-screen').classList.add('hide');
     }
-    setTimeout(hideSplash, 2200);
+    setTimeout(hideSplash, 2600);
 
-    // توليد الحاجات المتناثرة في الخلفية
+    // توليد 250 إيموجي متحرك في الخلفية
     const bgContainer = document.getElementById('floating-bg');
     const bgEmojis = ['🍪', '🍓', '🧁', '🎂', '🍩', '🍬'];
-    for (let i = 0; i < 18; i++) {
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 250; i++) {
       const item = document.createElement('span');
       item.className = 'float-item';
       item.textContent = bgEmojis[i % bgEmojis.length];
-      item.style.left = `${(i * 6.2) % 96}%`;
-      item.style.animationDuration = `${11 + (i % 7) * 2.5}s`;
-      item.style.animationDelay = `${-(i * 1.4)}s`;
-      item.style.fontSize = `${1.4 + (i % 3) * 0.45}rem`;
-      bgContainer.appendChild(item);
+      item.style.left = `${((i * 37) % 98)}%`;
+      item.style.animationDuration = `${12 + (i % 11) * 2.1}s`;
+      item.style.animationDelay = `${-(i * 0.65)}s`;
+      item.style.fontSize = `${1.05 + (i % 4) * 0.35}rem`;
+      fragment.appendChild(item);
     }
+    bgContainer.appendChild(fragment);
 
-    // عداد العروض التنازلي
-    let remainingSeconds = (2 * 3600) + (9 * 60) + 37;
-    const timerEl = document.getElementById('offer-timer');
-    setInterval(() => {
-      if (remainingSeconds <= 0) return;
-      remainingSeconds--;
-      const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
-      const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
-      const s = String(remainingSeconds % 60).padStart(2, '0');
-      timerEl.textContent = `ينتهي: ${h}:${m}:${s}`;
-    }, 1000);
+    // فتح وإغلاق نافذة الطلب بمواصفات خاصة
+    function openCustomOrder(categoryName) {
+      const select = document.getElementById('order-category');
+      select.value = categoryName;
+      document.getElementById('order-specs').value = '';
+      document.getElementById('custom-order-modal').classList.add('open');
+    }
+    function closeCustomOrder(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('custom-order-modal').classList.remove('open');
+    }
+    function sendCustomOrder() {
+      const category = document.getElementById('order-category').value;
+      const specs = document.getElementById('order-specs').value.trim();
+      const message =
+        `مرحباً SWEET ZONE\n` +
+        `طلب بمواصفات خاصة — القسم: ${category}\n` +
+        `المواصفات: ${specs || 'يرجى التواصل لتحديد التفاصيل'}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener');
+      closeCustomOrder();
+    }
 
     // اختيار النجوم
     let selectedRating = 4;
@@ -405,7 +556,7 @@
       const comment = document.getElementById('review-comment').value.trim();
       const starsText = '★'.repeat(selectedRating);
       const message = `تقييم SWEET ZONE (${selectedRating}/5 ${starsText})\n${comment ? 'التعليق: ' + comment : ''}`;
-      const url = `https://wa.me/201223138796?text=${encodeURIComponent(message)}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, '_blank', 'noopener');
     }
   </script>
