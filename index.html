@@ -1,39 +1,49 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SWEET ZONE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #060608;
-      --bg-card: rgba(18, 15, 10, 0.56);
-      --gold-1: #fff5be;
-      --gold-2: #d4af37;
-      --gold-3: #8c6213;
-      --text-main: #fbf6e8;
-      --text-muted: #d5c396;
-      --border-gold: rgba(212, 175, 55, 0.45);
+      --bg-top: #f2f5eb;
+      --bg-bottom: #e4ecdd;
+      --card-bg: rgba(255, 253, 248, 0.9);
+      --panel-bg: rgba(247, 249, 244, 0.86);
+      --gold-1: #e4c67d;
+      --gold-2: #c9a653;
+      --gold-3: #9c7b32;
+      --badge-gold: #ad955d;
+      --sage-1: #93aa7a;
+      --sage-2: #7f9667;
+      --text-dark: #252820;
+      --text-muted: #5d6155;
+      --border-gold: rgba(201, 166, 83, 0.58);
+      --shadow-card: 0 8px 22px rgba(78, 86, 62, 0.14);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", "Cairo", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(255, 243, 176, 0.1), transparent 40%),
-        linear-gradient(160deg, #050507 0%, #120e08 55%, #060608 100%);
-      color: var(--text-main);
+        radial-gradient(circle at 18% 8%, rgba(228, 198, 125, 0.28), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(212, 224, 199, 0.45), transparent 42%),
+        linear-gradient(175deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-dark);
       overflow-x: hidden;
     }
 
-    /* Splash Screen */
+    /* Opening Splash Screen */
     #splash-screen {
       position: fixed;
       inset: 0;
@@ -42,12 +52,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       padding: 24px;
       text-align: center;
-      background:
-        radial-gradient(circle at center, rgba(212, 175, 55, 0.22) 0%, rgba(9, 7, 4, 0.96) 55%, #040405 100%);
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      background: radial-gradient(circle at center, #f8faf3 0%, #dde6d5 100%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     #splash-screen.hide {
@@ -56,50 +65,30 @@
     }
 
     .splash-crest {
-      width: 82px;
-      height: 82px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 2.2rem;
-      border: 1.5px solid rgba(255, 245, 190, 0.65);
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(15, 12, 7, 0.9));
-      box-shadow: 0 0 35px rgba(212, 175, 55, 0.35), inset 0 0 18px rgba(255, 245, 190, 0.2);
+      font-size: 2.5rem;
+      border: 2px solid var(--gold-2);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(201, 166, 83, 0.28);
       margin-bottom: 4px;
     }
 
-    .gold-shimmer {
-      background: linear-gradient(115deg, var(--gold-3) 0%, var(--gold-1) 35%, var(--gold-2) 55%, var(--gold-1) 75%, var(--gold-3) 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shine 3.2s linear infinite;
-    }
-
-    @keyframes shine {
-      to { background-position: 220% center; }
-    }
-
     .splash-title {
-      font-size: clamp(2.5rem, 9vw, 4.2rem);
-      font-weight: 900;
-      letter-spacing: 3px;
-    }
-
-    .splash-tagline {
-      font-size: clamp(1.15rem, 4.5vw, 1.55rem);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 8vw, 2.8rem);
       font-weight: 800;
-      color: var(--gold-1);
-      text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+      letter-spacing: 1.5px;
+      color: var(--gold-3);
     }
 
-    .splash-line {
-      width: 120px;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--gold-1), var(--gold-2), transparent);
-      margin-top: 4px;
+    .splash-sub {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     /* Background Falling Emojis */
@@ -115,110 +104,129 @@
       position: absolute;
       top: -40px;
       user-select: none;
-      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
       animation: fall linear infinite;
     }
 
     @keyframes fall {
-      0% {
-        transform: translateY(-40px) rotate(0deg);
-        opacity: 0;
-      }
-      12% { opacity: 0.72; }
-      88% { opacity: 0.72; }
-      100% {
-        transform: translateY(108vh) rotate(360deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.78; }
+      88% { opacity: 0.78; }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
     }
 
     .app {
       position: relative;
       z-index: 3;
-      max-width: 920px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 20px 16px 110px;
+      padding: 18px 14px 104px;
     }
 
+    /* Header Card */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      border-radius: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 253, 246, 0.88);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
       backdrop-filter: blur(10px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 176, 0.25);
-      margin-bottom: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .brand {
-      font-size: clamp(1.3rem, 5vw, 1.7rem);
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      white-space: nowrap;
-    }
-
-    .btn-gold {
-      border: 1px solid rgba(255, 243, 176, 0.55);
-      border-radius: 999px;
-      padding: 9px 18px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.62rem;
       font-weight: 800;
-      color: #140f05;
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      letter-spacing: 0.6px;
+      color: var(--gold-3);
+      line-height: 1.05;
+    }
+
+    .z-crown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .z-crown::before {
+      content: "👑";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem;
+      line-height: 1;
+      filter: sepia(0.3) saturate(1.1);
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: 0.35px;
+      font-family: "Cairo", system-ui, sans-serif;
+    }
+
+    .btn-share {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 12px rgba(190, 154, 71, 0.32);
       white-space: nowrap;
     }
 
-    .search-box {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 0.98rem;
-      outline: none;
-      margin-bottom: 14px;
-      backdrop-filter: blur(9px);
-    }
-
+    /* Filter Pills */
     .filters {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
     }
+    .filters::-webkit-scrollbar { display: none; }
 
     .filter-btn {
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: rgba(16, 13, 8, 0.65);
-      color: var(--text-muted);
-      font-weight: 700;
+      border: 1.2px solid var(--border-gold);
+      background: rgba(255, 254, 249, 0.85);
+      color: var(--text-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(8px);
+      white-space: nowrap;
     }
 
     .filter-btn.active {
-      color: #140f05;
+      color: #fff;
       background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
-      border-color: var(--gold-1);
+      border-color: var(--gold-2);
+      font-weight: 700;
     }
 
+    /* 2x2 Products Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .card {
@@ -227,126 +235,251 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
-      padding: 22px 16px;
-      border-radius: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 176, 0.2);
+      padding: 24px 12px 14px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1.4px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
     }
 
     .badge {
-      padding: 4px 12px;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #140f05;
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--badge-gold);
+      letter-spacing: 0.2px;
+    }
+
+    .emoji-stage {
+      position: relative;
+      width: 96px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
     }
 
     .card-emoji {
-      font-size: 3rem;
-      filter: drop-shadow(0 6px 14px rgba(212, 175, 55, 0.35));
+      font-size: 3.15rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.14));
     }
 
+    .spark {
+      position: absolute;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .spark.s1 { top: 4px; right: 2px; }
+    .spark.s2 { bottom: 6px; left: 2px; font-size: 0.8rem; }
+
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      color: var(--gold-1);
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .btn-add {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      box-shadow: 0 4px 10px rgba(186, 150, 68, 0.34);
+      cursor: pointer;
+    }
+
+    .btn-add:active, .btn-share:active, .btn-sage:active {
+      transform: scale(0.97);
+    }
+
+    /* Custom Order & Review Side-by-Side */
+    .panels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .panel {
-      padding: 20px 18px;
-      border-radius: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      backdrop-filter: blur(10px);
-      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 10px 11px;
+      border-radius: 16px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(201, 166, 83, 0.3);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
     }
 
     .panel h3 {
-      color: var(--gold-1);
-      margin-bottom: 12px;
-      font-size: 1.15rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .panel-sub {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: "Cairo", system-ui, sans-serif;
     }
 
     textarea, input[type="text"] {
       width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border-gold);
-      background: rgba(8, 7, 5, 0.78);
-      color: var(--text-main);
-      padding: 12px 14px;
-      font-size: 0.95rem;
+      border-radius: 8px;
+      border: 1px solid rgba(155, 162, 145, 0.45);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-dark);
+      padding: 8px;
+      font-size: 0.69rem;
+      line-height: 1.35;
       outline: none;
-      margin-bottom: 12px;
-    }
-
-    .btn-wa {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #09130c;
-      background: linear-gradient(135deg, #4ade80, #16a34a);
-      cursor: pointer;
+      resize: none;
     }
 
     .stars {
       display: flex;
-      gap: 8px;
       justify-content: center;
-      font-size: 1.8rem;
-      margin-bottom: 12px;
+      gap: 3px;
+      font-size: 1.25rem;
       cursor: pointer;
     }
 
-    .star { color: #524b3a; }
-    .star.active { color: var(--gold-1); }
+    .star { color: #c7cbbe; }
+    .star.active { color: var(--gold-2); }
 
-    .cart-bar {
+    .btn-sage {
+      width: 100%;
+      padding: 8px 6px;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--sage-1), var(--sage-2));
+      box-shadow: 0 3px 8px rgba(127, 150, 103, 0.28);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
       position: fixed;
-      bottom: 16px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 20;
-      width: min(92%, 520px);
+      z-index: 30;
+      width: min(94%, 492px);
+      height: 62px;
+      display: grid;
+      grid-template-columns: 1fr 76px 1fr;
+      align-items: center;
+      border-radius: 22px;
+      background: rgba(252, 252, 249, 0.94);
+      border: 1px solid rgba(201, 166, 83, 0.35);
+      box-shadow: 0 10px 26px rgba(68, 76, 56, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 0 8px;
     }
 
-    .cart-bar button {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 243, 176, 0.65);
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
-      color: #140f05;
-      font-size: 1rem;
-      font-weight: 900;
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.45);
+      line-height: 1.15;
+    }
+
+    .nav-btn .icon {
+      font-size: 1.18rem;
+      filter: sepia(0.35) saturate(1.1);
+    }
+
+    .fab-plus {
+      width: 58px;
+      height: 58px;
+      margin: -34px auto 0;
+      border-radius: 50%;
+      border: 4px solid #f4f6f0;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(186, 150, 68, 0.48);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 10001;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--text-dark);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
+  <!-- Splash Screen -->
   <div id="splash-screen">
     <div class="splash-crest">👑</div>
-    <div class="splash-title gold-shimmer">SWEET ZONE</div>
-    <div class="splash-tagline">طعم لا يقاوم</div>
-    <div class="splash-line"></div>
+    <div class="splash-title">SWEET ZONE</div>
+    <div class="splash-sub">UNRESISTIBLE TASTE • طعم لا يقاوم</div>
   </div>
 
+  <!-- Background Falling Emojis -->
   <div id="emoji-rain" aria-hidden="true"></div>
+
+  <!-- Toast -->
+  <div id="toast">Added to cart ✓</div>
 
   <main class="app">
     <header>
-      <div class="brand gold-shimmer">SWEET ZONE</div>
-      <button class="btn-gold" id="shareBtn" type="button">مشاركة</button>
+      <div class="brand-wrap">
+        <div class="brand">SWEET <span class="z-crown">Z</span>ONE</div>
+        <div class="brand-tag">UNRESISTIBLE TASTE • طعم لا يقاوم</div>
+      </div>
+      <button class="btn-share" id="shareBtn" type="button">Share</button>
     </header>
-
-    <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن Offers, Cake, Cupcake, Cookies..." />
 
     <div class="filters" id="filters">
       <button class="filter-btn active" data-cat="all" type="button">All</button>
@@ -358,82 +491,105 @@
 
     <section class="grid" id="productsGrid"></section>
 
-    <section class="panel">
-      <h3>🎨 طلب بمواصفات خاصة</h3>
-      <textarea id="customOrderText" rows="3" placeholder="اكتب هنا كل المواصفات اللي عايزها بطريقتك (النوع، الحجم، النكهة، الكتابة، أي تفاصيل)..."></textarea>
-      <button class="btn-wa" id="sendCustomOrderBtn" type="button">إرسال الطلب عبر واتساب ✓</button>
-    </section>
-
-    <section class="panel">
-      <h3>⭐ رأيك يهمنا! شاركنا تقييمك</h3>
-      <div class="stars" id="starsBox">
-        <span class="star" data-v="1">★</span>
-        <span class="star" data-v="2">★</span>
-        <span class="star" data-v="3">★</span>
-        <span class="star" data-v="4">★</span>
-        <span class="star" data-v="5">★</span>
+    <section class="panels-grid">
+      <div class="panel" id="customOrderPanel">
+        <div>
+          <h3>Custom Order</h3>
+          <div class="panel-sub">🎨 Custom Orders • طلب خاص</div>
+        </div>
+        <textarea id="customOrderText" rows="3" placeholder="Write your specifications here (flavor, size, writing, details)..."></textarea>
+        <button class="btn-sage" id="sendCustomOrderBtn" type="button">Order via WhatsApp ✓</button>
       </div>
-      <input id="reviewComment" type="text" placeholder="اكتب تعليقك أو رأيك هنا..." />
-      <button class="btn-wa" id="sendReviewBtn" type="button">إرسال التقييم عبر واتساب ✓</button>
+
+      <div class="panel">
+        <div>
+          <h3>Review &amp; Rating</h3>
+          <div class="panel-sub">⭐ Share Your Review!</div>
+        </div>
+        <div class="stars" id="starsBox">
+          <span class="star active" data-v="1">★</span>
+          <span class="star active" data-v="2">★</span>
+          <span class="star active" data-v="3">★</span>
+          <span class="star active" data-v="4">★</span>
+          <span class="star active" data-v="5">★</span>
+        </div>
+        <input id="reviewComment" type="text" placeholder="Write your review..." />
+        <button class="btn-sage" id="sendReviewBtn" type="button">Send Review via WhatsApp ✓</button>
+      </div>
     </section>
   </main>
 
-  <div class="cart-bar">
-    <button id="cartOrderBtn" type="button">السلة (0) — إرسال الطلب واتساب</button>
-  </div>
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" id="cartNavBtn" type="button">
+      <span class="icon">🛒</span>
+      <span id="cartLabel">Cart (0)</span>
+    </button>
+
+    <button class="fab-plus" id="fabCustomBtn" type="button" title="Custom Order">+</button>
+
+    <button class="nav-btn" id="waSupportBtn" type="button">
+      <span style="font-weight:800;">WhatsApp</span>
+      <span style="font-size:0.7rem;font-weight:500;color:#4a4e43;">Support</span>
+    </button>
+  </nav>
 
   <script>
     const WHATSAPP_NUMBER = "201223138796";
 
     const products = [
-      { id: "offers", name: "Offers", category: "Offers", emoji: "🎁", badge: "الأكثر طلباً ★" },
-      { id: "cake", name: "Cake", category: "Cake", emoji: "🎂", badge: "الأكثر طلباً ★" },
+      { id: "offers", name: "Offers", category: "Offers", emoji: "🎁", badge: "Best Seller ★" },
+      { id: "cake", name: "Cake", category: "Cake", emoji: "🎂", badge: "Best Seller ★" },
       { id: "cupcake", name: "Cupcake", category: "Cupcake", emoji: "🧁", badge: "" },
-      { id: "cookies", name: "Cookies", category: "Cookies", emoji: "🍪", badge: "الأكثر طلباً ★" }
+      { id: "cookies", name: "Cookies", category: "Cookies", emoji: "🍪", badge: "Best Seller ★" }
     ];
 
     const cart = {};
     let currentFilter = "all";
-    let rating = 0;
+    let rating = 5;
 
     function openWhatsApp(message) {
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1300);
+    }
+
     function renderProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const grid = document.getElementById("productsGrid");
-      const filtered = products.filter((p) => {
-        const matchCat = currentFilter === "all" || p.category === currentFilter;
-        const matchQuery = !q || p.name.toLowerCase().includes(q);
-        return matchCat && matchQuery;
-      });
+      const filtered = products.filter((p) => currentFilter === "all" || p.category === currentFilter);
 
       grid.innerHTML = filtered.map((p) => `
         <article class="card">
           ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
-          <div class="card-emoji">${p.emoji}</div>
+          <div class="emoji-stage">
+            <span class="spark s1">✨</span>
+            <span class="card-emoji">${p.emoji}</span>
+            <span class="spark s2">✨</span>
+          </div>
           <div class="card-title">${p.name}</div>
-          <button class="btn-gold" type="button" onclick="addToCart('${p.id}')">أضف للسلة 🛒</button>
+          <button class="btn-add" type="button" onclick="addToCart('${p.id}')">Add to Cart 🛒</button>
         </article>
       `).join("");
     }
 
     function addToCart(id) {
       cart[id] = (cart[id] || 0) + 1;
-      updateCartButton();
-    }
-
-    function updateCartButton() {
       const total = Object.values(cart).reduce((a, b) => a + b, 0);
-      document.getElementById("cartOrderBtn").textContent = `السلة (${total}) — إرسال الطلب واتساب`;
+      document.getElementById("cartLabel").textContent = `Cart (${total})`;
+      showToast("Added to cart ✓");
     }
 
-    function spawnEmojiRain(count = 200) {
+    function spawnEmojiRain(count = 140) {
       const container = document.getElementById("emoji-rain");
       container.innerHTML = "";
-      const glyphs = ["✨", "💛", "🧁", "🍪", "🎂", "🎁", "🍫", "⭐"];
+      const glyphs = ["✨", "💛", "🧁", "🍪", "🎂", "🎁", "⭐", "🍬"];
       const frag = document.createDocumentFragment();
 
       for (let i = 0; i < count; i++) {
@@ -441,9 +597,9 @@
         el.className = "falling-emoji";
         el.textContent = glyphs[i % glyphs.length];
         el.style.left = `${Math.random() * 100}%`;
-        el.style.fontSize = `${12 + Math.random() * 11}px`;
-        el.style.animationDuration = `${5 + Math.random() * 7}s`;
-        el.style.animationDelay = `${-Math.random() * 9}s`;
+        el.style.fontSize = `${12 + Math.random() * 10}px`;
+        el.style.animationDuration = `${6 + Math.random() * 7}s`;
+        el.style.animationDelay = `${-Math.random() * 10}s`;
         frag.appendChild(el);
       }
       container.appendChild(frag);
@@ -458,15 +614,13 @@
       renderProducts();
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-
     document.getElementById("sendCustomOrderBtn").addEventListener("click", () => {
       const text = document.getElementById("customOrderText").value.trim();
       if (!text) {
-        alert("اكتب مواصفات الطلب الأول.");
+        showToast("Write your specifications first");
         return;
       }
-      openWhatsApp(`مرحباً SWEET ZONE، طلب بمواصفات خاصة:\n${text}`);
+      openWhatsApp(`Hello SWEET ZONE,\nCustom Order:\n${text}`);
     });
 
     document.getElementById("starsBox").addEventListener("click", (e) => {
@@ -480,10 +634,10 @@
 
     document.getElementById("sendReviewBtn").addEventListener("click", () => {
       const comment = document.getElementById("reviewComment").value.trim();
-      openWhatsApp(`تقييم SWEET ZONE: ${rating || 5}/5 ★\n${comment || "بدون تعليق"}`);
+      openWhatsApp(`SWEET ZONE Review: ${rating}/5 ★\n${comment || "Great!"}`);
     });
 
-    document.getElementById("cartOrderBtn").addEventListener("click", () => {
+    document.getElementById("cartNavBtn").addEventListener("click", () => {
       const items = Object.entries(cart)
         .filter(([, qty]) => qty > 0)
         .map(([id, qty]) => {
@@ -492,10 +646,19 @@
         });
 
       if (!items.length) {
-        alert("السلة فاضية، أضف صنفاً أولاً.");
+        showToast("Your cart is empty");
         return;
       }
-      openWhatsApp(`مرحباً SWEET ZONE، أريد طلب:\n${items.join("\n")}`);
+      openWhatsApp(`Hello SWEET ZONE,\nI would like to order:\n${items.join("\n")}`);
+    });
+
+    document.getElementById("fabCustomBtn").addEventListener("click", () => {
+      document.getElementById("customOrderPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => document.getElementById("customOrderText").focus(), 400);
+    });
+
+    document.getElementById("waSupportBtn").addEventListener("click", () => {
+      openWhatsApp("Hello SWEET ZONE, I have a question about an order.");
     });
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
@@ -504,15 +667,15 @@
         await navigator.share({ title: "SWEET ZONE", url: shareUrl });
       } else {
         await navigator.clipboard.writeText(shareUrl);
-        alert("تم نسخ رابط المتجر.");
+        showToast("Store link copied ✓");
       }
     });
 
     renderProducts();
-    spawnEmojiRain(200);
+    spawnEmojiRain(140);
     setTimeout(() => {
       document.getElementById("splash-screen").classList.add("hide");
-    }, 2200);
+    }, 1800);
   </script>
 </body>
 </html>
